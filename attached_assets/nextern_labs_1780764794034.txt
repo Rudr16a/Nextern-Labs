@@ -1,0 +1,717 @@
+
+
+
+
+
+
+For this, I would instruct the AI agent to use:
+
+Tech Stack
+Next.js 15 (App Router)
+TypeScript
+Tailwind CSS
+Framer Motion
+React Hook Form
+Web3Forms (for contact forms)
+Lucide React Icons
+
+No database.
+
+No server.
+
+No authentication.
+
+No unnecessary complexity.
+
+Additional instructions to add to the prompt
+
+Add this section near the top:
+
+IMPORTANT REQUIREMENTS
+
+Company Name:
+Nextern Labs
+
+Primary Domain:
+nexternlabs.com
+
+Primary Email:
+nexternlabs@gmail.com
+
+The entire website must consistently use:
+
+- Nextern Labs
+- nexternlabs.com
+- nexternlabs@gmail.com
+
+Do not generate placeholder company names.
+
+All branding, metadata, SEO tags, structured data, Open Graph tags, contact sections, footer information, and schema markup must use Nextern Labs.
+
+The codebase must be beginner-friendly and easy to maintain.
+
+The project will be developed and edited on Windows 10/11 using VS Code.
+
+Requirements:
+
+- No Linux-specific commands
+- No Docker requirements
+- No complex deployment setup
+- No database
+- No backend server
+
+A fresh developer should be able to run the project using:
+
+npm install
+npm run dev
+
+and build using:
+
+npm run build
+
+Code should be organized and documented.
+
+Use clear folder structures and reusable components.
+Contact Form Instructions
+
+Tell the AI:
+
+Create a fully functional contact form using Web3Forms.
+
+The form should submit directly to:
+
+nexternlabs@gmail.com
+
+Fields:
+
+- Full Name
+- Email
+- Phone Number
+- College Name
+- Branch
+- Current Year
+- Interested Domain
+- Message
+
+Add frontend validation.
+
+Show success and error states.
+
+Use environment variables for API keys.
+
+Include setup instructions.
+SEO Instructions
+Generate complete SEO setup.
+
+Brand Name:
+Nextern Labs
+
+Domain:
+https://nexternlabs.com
+
+Target Keywords:
+
+- internship for students
+- online internship
+- internship certificate
+- engineering internship
+- software internship
+- web development internship
+- AI internship
+- internship with certificate
+- student internship program
+- technical internship
+
+Generate:
+
+- sitemap.xml
+- robots.txt
+- OpenGraph
+- Twitter Cards
+- JSON-LD Structured Data
+- Canonical URLs
+Website Pages
+
+I would keep these:
+
+Home
+
+Landing page.
+
+Programs
+
+All internship domains.
+
+Projects
+
+Reference projects.
+
+Resources
+
+Notes and study material.
+
+About Us
+
+Company story.
+
+Apply Now
+
+Application form.
+
+Contact Us
+
+Contact form.
+
+FAQ
+
+Questions and answers.
+
+Privacy Policy
+
+For trust.
+
+Terms & Conditions
+
+For trust.
+
+Domain Sections
+
+Use these email addresses throughout:
+
+General:
+nexternlabs@gmail.com
+
+Website:
+https://nexternlabs.com
+
+Instagram:
+https://instagram.com/nexternlabs
+
+LinkedIn:
+https://linkedin.com/company/nexternlabs
+
+(Replace social links later if needed.)
+
+Future-Proofing
+
+Add this instruction:
+
+Design the codebase so future developers can easily add:
+
+- Student dashboard
+- Admin panel
+- Payment gateway
+- Certificate generation
+- Student login
+
+without needing a full rewrite.
+Folder Structure
+
+Ask the AI to generate something like:
+
+src/
+│
+├── app/
+│
+├── components/
+│   ├── ui/
+│   ├── sections/
+│   └── forms/
+│
+├── lib/
+│
+├── data/
+│
+├── public/
+│
+├── hooks/
+│
+└── types/
+
+This is clean, scalable, and easy to navigate in VS Code on Windows.
+
+One more business suggestion
+
+Since you're charging ₹2000, add a section called:
+
+"What You Will Receive"
+
+with items like:
+
+Internship Completion Certificate
+Learning Roadmap
+Curated Notes
+Guided Projects
+Project References
+Practical Assignments
+Mentorship Support
+Portfolio Development
+
+Students often decide based on this section more than the homepage hero. It can significantly improve conversions for an internship-focused website.
+
+
+
+
+
+
+
+
+
+
+
+
+
+Build a complete production-ready website for a startup company named Nextern Labs.
+
+About The Company
+
+Nextern Labs is an EdTech startup focused on helping engineering and college students gain practical industry exposure through structured internship programs.
+
+Many colleges require students to complete internships during their 3rd and 4th year. Nextern Labs bridges the gap between academic learning and industry requirements by providing:
+
+Industry-oriented internship programs
+Project-based learning
+Real-world project exposure
+Curated study materials
+Handwritten notes and learning resources
+Mentorship support
+Completion certificates
+Portfolio-building projects
+Career guidance
+Resume enhancement
+
+The company is in its startup stage and aims to become a trusted platform for practical technical education.
+
+Technical Requirements
+
+Create a fully responsive website.
+
+Use:
+
+Next.js 15+
+TypeScript
+Tailwind CSS
+Framer Motion
+Lucide Icons
+
+Website must be:
+
+Extremely fast
+SEO optimized
+Mobile first
+Modern
+Professional
+Startup style
+Dark theme with premium appearance
+Accessible
+Lighthouse score above 95
+
+No backend required.
+
+Forms should be ready to integrate with:
+
+Formspree
+Web3Forms
+EmailJS
+
+Use dummy endpoints with clear comments.
+
+Design Style
+
+Create a premium startup design inspired by:
+
+Y Combinator startups
+Stripe
+Vercel
+Linear
+Notion
+Framer
+
+Design characteristics:
+
+Dark background
+Glassmorphism
+Subtle gradients
+Smooth animations
+Modern cards
+Animated backgrounds
+Hover effects
+Professional typography
+
+Primary colors:
+
+Electric Blue
+Purple
+Cyan
+
+Avoid looking like a college project.
+
+Must look like a real funded startup.
+
+Website Structure
+
+Create the following pages:
+
+Home Page
+
+Hero section:
+
+Headline:
+
+Build Real Skills. Gain Industry Exposure. Grow Your Career.
+
+Subheadline:
+
+Practical internships, real projects, structured learning paths, and completion certificates designed specifically for college students.
+
+Buttons:
+
+Explore Programs
+Apply Now
+
+Hero statistics:
+
+500+ Students Planned
+10+ Domains
+Real Projects
+Certificate of Completion
+
+Include animated illustrations.
+
+Why Nextern Labs
+
+Create cards:
+
+Real Project Experience
+
+Work on projects inspired by real industry scenarios.
+
+Structured Learning
+
+Follow carefully designed learning paths.
+
+Curated Notes
+
+Access easy-to-understand handwritten notes and resources.
+
+Mentorship Support
+
+Get guidance throughout your learning journey.
+
+Certificate of Completion
+
+Earn a certificate after successful completion.
+
+Career Readiness
+
+Build confidence and strengthen your resume.
+
+Domains We Cover
+
+Cards for:
+
+Web Development
+Frontend Development
+Backend Development
+Full Stack Development
+Python Programming
+Java Programming
+Artificial Intelligence
+Machine Learning
+Data Science
+UI/UX Design
+Cyber Security
+Cloud Computing
+Learning Journey Timeline
+
+Step 1
+
+Enroll
+
+Step 2
+
+Get Learning Materials
+
+Step 3
+
+Complete Training
+
+Step 4
+
+Build Projects
+
+Step 5
+
+Industry Exposure
+
+Step 6
+
+Receive Certificate
+
+Student Benefits
+
+Show visually attractive cards.
+
+Benefits:
+
+Internship Experience
+Guided Projects
+Portfolio Building
+Industry Insights
+Reference Resources
+Learning Roadmaps
+Practical Assignments
+Career Growth
+Testimonials
+
+Create 6 sample testimonials.
+
+Clearly label them as sample testimonials.
+
+FAQ Section
+
+Questions:
+
+What is Nextern Labs?
+
+Who can join?
+
+Do I need prior experience?
+
+Will I receive a certificate?
+
+How long is the internship?
+
+What domains are available?
+
+Final CTA
+
+Headline:
+
+Start Your Learning Journey Today
+
+Button:
+
+Apply For Internship
+
+Internship Programs Page
+
+Create detailed internship cards.
+
+For each domain:
+
+Duration
+Learning outcomes
+Projects included
+Skills covered
+Certificate availability
+
+Domains:
+
+Web Development
+
+Frontend Development
+
+Backend Development
+
+Python Development
+
+Java Development
+
+Artificial Intelligence
+
+Machine Learning
+
+Data Science
+
+Cyber Security
+
+Cloud Computing
+
+UI/UX Design
+
+Projects Showcase Page
+
+Create sample project showcase.
+
+Categories:
+
+Beginner Projects
+
+Intermediate Projects
+
+Advanced Projects
+
+Display:
+
+Project title
+Description
+Skills used
+Difficulty level
+Resources Page
+
+Sections:
+
+Handwritten Notes
+
+Learning Roadmaps
+
+Interview Preparation
+
+Resume Tips
+
+Project References
+
+Industry Resources
+
+Add sample downloadable resource cards.
+
+About Us Page
+
+Story:
+
+Nextern Labs was founded with a simple mission:
+
+To make practical industry-oriented learning accessible to every student.
+
+Many students struggle to find meaningful internship opportunities that provide structured guidance and practical exposure. Nextern Labs aims to bridge this gap through project-based learning, curated resources, and industry-focused training programs.
+
+Mission:
+
+Empower students with practical skills and confidence.
+
+Vision:
+
+Become a trusted learning and internship platform for students across India.
+
+Values:
+
+Learning First
+Practical Approach
+Student Success
+Continuous Growth
+Contact Page
+
+Create beautiful contact form.
+
+Fields:
+
+Full Name
+Email Address
+Phone Number
+College Name
+Branch
+Current Year
+Interested Domain
+Message
+
+Form button:
+
+Submit Application
+
+Also display:
+
+Email:
+hello@nexternlabs.com
+
+Support:
+support@nexternlabs.com
+
+Office:
+India
+
+Add Google Maps placeholder.
+
+Apply Now Page
+
+Dedicated internship application page.
+
+Fields:
+
+Name
+Email
+Phone
+College
+Branch
+Graduation Year
+Domain Interested
+Current Skills
+Why do you want to join?
+
+Add file upload placeholder for resume.
+
+Display:
+
+Application Process
+
+Submit Application
+Review Process
+Enrollment
+Learning Access
+Internship Begins
+SEO Requirements
+
+Generate:
+
+sitemap
+robots.txt
+metadata
+OpenGraph tags
+Twitter cards
+structured data
+
+Target keywords:
+
+internship for students
+online internship
+engineering internship
+internship certificate
+student internship program
+industry exposure for students
+internship with certificate
+technical internship
+Animations
+
+Use Framer Motion throughout.
+
+Include:
+
+Fade-ins
+Scroll animations
+Card hover effects
+Floating background particles
+Animated statistics counters
+
+Keep animations smooth and lightweight.
+
+Footer
+
+Include:
+
+Navigation links
+
+Quick links
+
+Programs
+
+Social links
+
+Copyright:
+
+© 2026 Nextern Labs. All rights reserved.
+
+Deliverables
+
+Generate complete production-ready codebase.
+
+Include:
+
+Folder structure
+Components
+Pages
+SEO setup
+Responsive design
+Tailwind configuration
+Next.js configuration
+
+The final website should feel like a premium EdTech startup, not a college project, and should be optimized for speed, SEO, trust, conversions, and future scaling.

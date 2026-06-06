@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Nextern Labs"
+version = "1.0.0"
+id = "artifacts/nextern-labs"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 26062
+
+[services.development]
+run = "pnpm --filter @workspace/nextern-labs run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/nextern-labs", "run", "build" ]
+publicDir = "artifacts/nextern-labs/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "26062"
+BASE_PATH = "/"
