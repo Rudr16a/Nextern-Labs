@@ -47,6 +47,7 @@ const formSchema = z.object({
 export default function Apply() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [resumeFileName, setResumeFileName] = useState<string | null>(null);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -312,30 +313,42 @@ export default function Apply() {
                       )}
                     />
 
-                    <FormField
-                      control={form.control}
-                      name="resume"
-                      render={({ field: { value, onChange, ...fieldProps } }) => (
-                        <FormItem>
-                          <FormLabel className="text-white/80">Resume (Optional)</FormLabel>
-                          <FormControl>
-                            <div className="relative border-2 border-dashed border-white/10 rounded-lg p-6 flex flex-col items-center justify-center bg-white/5 hover:bg-white/10 transition-colors group cursor-pointer">
-                              <UploadCloud className="w-8 h-8 text-muted-foreground group-hover:text-primary transition-colors mb-2" />
+                    <div className="space-y-2">
+                      <label className="text-sm font-medium text-white/80">Resume (Optional)</label>
+                      <label
+                          htmlFor="resume-upload"
+                          className={`relative border-2 border-dashed rounded-lg p-6 flex flex-col items-center justify-center transition-colors cursor-pointer ${
+                            resumeFileName
+                              ? "border-primary/50 bg-primary/5"
+                              : "border-white/10 bg-white/5 hover:bg-white/10 hover:border-white/20"
+                          }`}
+                        >
+                          <UploadCloud className={`w-8 h-8 mb-2 transition-colors ${resumeFileName ? "text-primary" : "text-muted-foreground"}`} />
+                          {resumeFileName ? (
+                            <>
+                              <p className="text-sm font-medium text-primary text-center">{resumeFileName}</p>
+                              <p className="text-xs text-muted-foreground/60 text-center mt-1">Click to change file</p>
+                            </>
+                          ) : (
+                            <>
                               <p className="text-sm text-muted-foreground text-center">Click or drag file to upload</p>
                               <p className="text-xs text-muted-foreground/60 text-center mt-1">PDF, DOCX up to 5MB</p>
-                              <Input 
-                                type="file" 
-                                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" 
-                                accept=".pdf,.doc,.docx"
-                                onChange={(e) => onChange(e.target.files)}
-                                {...fieldProps}
-                              />
-                            </div>
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
+                            </>
+                          )}
+                          <input
+                            id="resume-upload"
+                            type="file"
+                            className="sr-only"
+                            accept=".pdf,.doc,.docx"
+                            data-testid="input-resume"
+                            onChange={(e) => {
+                              const file = e.target.files?.[0];
+                              setResumeFileName(file ? file.name : null);
+                              form.setValue("resume", e.target.files);
+                            }}
+                          />
+                        </label>
+                    </div>
 
                     <Button type="submit" size="lg" className="w-full bg-primary hover:bg-primary/90 text-white font-semibold h-14 text-lg mt-8 shadow-[0_0_20px_rgba(139,92,246,0.3)] hover:shadow-[0_0_30px_rgba(139,92,246,0.5)] transition-all" disabled={isSubmitting}>
                       {isSubmitting ? "Submitting Application..." : "Submit Application"}

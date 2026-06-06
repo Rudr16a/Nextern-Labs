@@ -30,3 +30,8 @@ externalPort = 80
 [[ports]]
 localPort = 26062
 externalPort = 3000
+
+[userenv]
+
+[userenv.shared]
+VITE_WEB3FORMS_KEY = "377fc719-8c85-4656-80c1-e46b02452a24"
