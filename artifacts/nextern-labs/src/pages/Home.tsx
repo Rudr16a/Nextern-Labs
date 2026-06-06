@@ -22,23 +22,39 @@ import {
   Laptop,
   CheckCircle2,
   ChevronRight,
-  Star
+  Star,
+  Megaphone,
+  Share2,
+  PenLine,
+  Paintbrush,
+  Handshake,
+  UserCheck,
+  DollarSign,
+  CalendarDays
 } from "lucide-react";
 
 export default function Home() {
   const domains = [
-    { title: "Web Development", icon: <Layers className="w-6 h-6" /> },
-    { title: "Frontend Development", icon: <Palette className="w-6 h-6" /> },
-    { title: "Backend Development", icon: <Database className="w-6 h-6" /> },
-    { title: "Full Stack Development", icon: <Code2 className="w-6 h-6" /> },
-    { title: "Python Programming", icon: <Terminal className="w-6 h-6" /> },
-    { title: "Java Programming", icon: <FileText className="w-6 h-6" /> },
-    { title: "Artificial Intelligence", icon: <BrainCircuit className="w-6 h-6" /> },
-    { title: "Machine Learning", icon: <Cpu className="w-6 h-6" /> },
-    { title: "Data Science", icon: <LineChart className="w-6 h-6" /> },
-    { title: "UI/UX Design", icon: <Palette className="w-6 h-6" /> },
-    { title: "Cyber Security", icon: <ShieldCheck className="w-6 h-6" /> },
-    { title: "Cloud Computing", icon: <Cloud className="w-6 h-6" /> }
+    { title: "Web Development", icon: <Layers className="w-6 h-6" />, tag: "tech" },
+    { title: "Frontend Development", icon: <Palette className="w-6 h-6" />, tag: "tech" },
+    { title: "Backend Development", icon: <Database className="w-6 h-6" />, tag: "tech" },
+    { title: "Full Stack Development", icon: <Code2 className="w-6 h-6" />, tag: "tech" },
+    { title: "Python Programming", icon: <Terminal className="w-6 h-6" />, tag: "tech" },
+    { title: "Java Programming", icon: <FileText className="w-6 h-6" />, tag: "tech" },
+    { title: "Artificial Intelligence", icon: <BrainCircuit className="w-6 h-6" />, tag: "tech" },
+    { title: "Machine Learning", icon: <Cpu className="w-6 h-6" />, tag: "tech" },
+    { title: "Data Science", icon: <LineChart className="w-6 h-6" />, tag: "tech" },
+    { title: "UI/UX Design", icon: <Palette className="w-6 h-6" />, tag: "tech" },
+    { title: "Cyber Security", icon: <ShieldCheck className="w-6 h-6" />, tag: "tech" },
+    { title: "Cloud Computing", icon: <Cloud className="w-6 h-6" />, tag: "tech" },
+    { title: "Digital Marketing", icon: <Megaphone className="w-6 h-6" />, tag: "non-tech" },
+    { title: "Social Media Management", icon: <Share2 className="w-6 h-6" />, tag: "non-tech" },
+    { title: "Content Writing", icon: <PenLine className="w-6 h-6" />, tag: "non-tech" },
+    { title: "Graphic Design", icon: <Paintbrush className="w-6 h-6" />, tag: "non-tech" },
+    { title: "Business Development", icon: <Handshake className="w-6 h-6" />, tag: "non-tech" },
+    { title: "Human Resources", icon: <UserCheck className="w-6 h-6" />, tag: "non-tech" },
+    { title: "Finance & Accounting", icon: <DollarSign className="w-6 h-6" />, tag: "non-tech" },
+    { title: "Event Management", icon: <CalendarDays className="w-6 h-6" />, tag: "non-tech" },
   ];
 
   const benefits = [

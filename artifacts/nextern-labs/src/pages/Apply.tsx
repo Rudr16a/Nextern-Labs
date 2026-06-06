@@ -25,10 +25,15 @@ import { CheckCircle2, UploadCloud } from "lucide-react";
 import { Link } from "wouter";
 
 const domains = [
+  "— Technical Programs —",
   "Web Development", "Frontend Development", "Backend Development", 
   "Full Stack Development", "Python Programming", "Java Programming", 
   "Artificial Intelligence", "Machine Learning", "Data Science", 
-  "UI/UX Design", "Cyber Security", "Cloud Computing"
+  "UI/UX Design", "Cyber Security", "Cloud Computing",
+  "— Non-Technical Programs —",
+  "Digital Marketing", "Social Media Management", "Content Writing",
+  "Graphic Design", "Business Development", "Human Resources (HR)",
+  "Finance & Accounting", "Event Management"
 ];
 
 const formSchema = z.object({
