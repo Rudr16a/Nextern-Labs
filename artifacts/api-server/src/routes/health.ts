@@ -8,7 +8,7 @@ router.get("/healthz", (_req, res) => {
     status: "ok",
   });
 
-  return res.json(data);
+  res.json(data); // ← removed "return"
 });
 
 export default router;
