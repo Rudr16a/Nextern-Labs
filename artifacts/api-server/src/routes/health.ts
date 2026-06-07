@@ -1,14 +1,9 @@
-import { Router, type IRouter, type Request, type Response } from "express";
-import { HealthCheckResponse } from "@workspace/api-zod";
+import { Router } from "express";
 
-const router: IRouter = Router();
+const router = Router();
 
-router.get("/healthz", (_req: Request, res: Response) => {
-  const data = HealthCheckResponse.parse({
-    status: "ok",
-  });
-
-  return res.json(data);
+router.get("/healthz", (_req, res) => {
+  return res.json({ status: "ok" });
 });
 
 export default router;
