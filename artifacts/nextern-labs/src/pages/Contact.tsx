@@ -22,6 +22,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { MapPin, Mail, Instagram, Linkedin, Send } from "lucide-react";
+import { submitForm } from "@/lib/submit-form";
 
 const formSchema = z.object({
   fullName: z.string().min(2, "Name must be at least 2 characters."),
@@ -37,6 +38,7 @@ const formSchema = z.object({
 export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -52,29 +54,30 @@ export default function Contact() {
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsSubmitting(true);
-    try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          access_key: import.meta.env.VITE_WEB3FORMS_KEY || "YOUR_ACCESS_KEY_HERE",
-          ...values,
-          subject: `Contact Form: ${values.domain} Inquiry`,
-        }),
-      });
-      
-      if (response.ok) {
-        setIsSuccess(true);
-        form.reset();
-      }
-    } catch (error) {
-      console.error(error);
-    } finally {
-      setIsSubmitting(false);
+    setErrorMessage(null);
+
+    const result = await submitForm({
+      subject: `Contact Form: ${values.domain} Inquiry`,
+      name: values.fullName,
+      email: values.email,
+      fields: {
+        Phone: values.phone,
+        College: values.college,
+        Branch: values.branch,
+        Year: values.year,
+        Domain: values.domain,
+        Message: values.message,
+      },
+    });
+
+    if (result.success) {
+      setIsSuccess(true);
+      form.reset();
+    } else {
+      setErrorMessage(result.message);
     }
+
+    setIsSubmitting(false);
   }
 
   return (
@@ -291,8 +294,14 @@ export default function Contact() {
                       )}
                     />
 
+                    {errorMessage && (
+                      <p className="text-sm text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-4 py-3">
+                        {errorMessage}
+                      </p>
+                    )}
+
                     <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-white mt-6" disabled={isSubmitting}>
-                      {isSubmitting ? "Sending..." : "Submit Application"}
+                      {isSubmitting ? "Sending..." : "Send Message"}
                     </Button>
                   </form>
                 </Form>

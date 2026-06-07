@@ -23,17 +23,27 @@ import {
 } from "@/components/ui/select";
 import { CheckCircle2, UploadCloud } from "lucide-react";
 import { Link } from "wouter";
+import { submitForm } from "@/lib/submit-form";
+import { SelectGroup, SelectLabel } from "@/components/ui/select";
 
-const domains = [
-  "— Technical Programs —",
-  "Web Development", "Frontend Development", "Backend Development", 
-  "Full Stack Development", "Python Programming", "Java Programming", 
-  "Artificial Intelligence", "Machine Learning", "Data Science", 
-  "UI/UX Design", "Cyber Security", "Cloud Computing",
-  "— Non-Technical Programs —",
-  "Digital Marketing", "Social Media Management", "Content Writing",
-  "Graphic Design", "Business Development", "Human Resources (HR)",
-  "Finance & Accounting", "Event Management"
+const domainGroups = [
+  {
+    label: "Technical Programs",
+    options: [
+      "Web Development", "Frontend Development", "Backend Development",
+      "Full Stack Development", "Python Programming", "Java Programming",
+      "Artificial Intelligence", "Machine Learning", "Data Science",
+      "UI/UX Design", "Cyber Security", "Cloud Computing",
+    ],
+  },
+  {
+    label: "Non-Technical Programs",
+    options: [
+      "Digital Marketing", "Social Media Management", "Content Writing",
+      "Graphic Design", "Business Development", "Human Resources (HR)",
+      "Finance & Accounting", "Event Management",
+    ],
+  },
 ];
 
 const formSchema = z.object({
@@ -52,6 +62,7 @@ const formSchema = z.object({
 export default function Apply() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [resumeFileName, setResumeFileName] = useState<string | null>(null);
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -69,34 +80,34 @@ export default function Apply() {
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsSubmitting(true);
-    try {
-      // Removing resume from actual payload as Web3Forms standard free tier doesn't support direct file uploads well without advanced setup
-      const payload = { ...values };
-      delete payload.resume;
-      
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          access_key: import.meta.env.VITE_WEB3FORMS_KEY || "YOUR_ACCESS_KEY_HERE",
-          ...payload,
-          subject: `Internship Application: ${values.domain}`,
-        }),
-      });
-      
-      if (response.ok) {
-        setIsSuccess(true);
-        form.reset();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    } catch (error) {
-      console.error(error);
-    } finally {
-      setIsSubmitting(false);
+    setErrorMessage(null);
+
+    const result = await submitForm({
+      subject: `Internship Application: ${values.domain}`,
+      name: values.fullName,
+      email: values.email,
+      fields: {
+        Phone: values.phone,
+        College: values.college,
+        Branch: values.branch,
+        "Graduation Year": values.graduationYear,
+        Domain: values.domain,
+        "Current Skills": values.currentSkills,
+        "Reason to Join": values.reasonToJoin,
+        Resume: resumeFileName ?? "Not provided",
+      },
+    });
+
+    if (result.success) {
+      setIsSuccess(true);
+      form.reset();
+      setResumeFileName(null);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      setErrorMessage(result.message);
     }
+
+    setIsSubmitting(false);
   }
 
   const steps = [
@@ -272,8 +283,13 @@ export default function Apply() {
                               </SelectTrigger>
                             </FormControl>
                             <SelectContent className="bg-card border-white/10 text-white max-h-[300px]">
-                              {domains.map(d => (
-                                <SelectItem key={d} value={d}>{d}</SelectItem>
+                              {domainGroups.map((group) => (
+                                <SelectGroup key={group.label}>
+                                  <SelectLabel className="text-muted-foreground">{group.label}</SelectLabel>
+                                  {group.options.map((option) => (
+                                    <SelectItem key={option} value={option}>{option}</SelectItem>
+                                  ))}
+                                </SelectGroup>
                               ))}
                             </SelectContent>
                           </Select>
@@ -354,6 +370,12 @@ export default function Apply() {
                           />
                         </label>
                     </div>
+
+                    {errorMessage && (
+                      <p className="text-sm text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-4 py-3">
+                        {errorMessage}
+                      </p>
+                    )}
 
                     <Button type="submit" size="lg" className="w-full bg-primary hover:bg-primary/90 text-white font-semibold h-14 text-lg mt-8 shadow-[0_0_20px_rgba(139,92,246,0.3)] hover:shadow-[0_0_30px_rgba(139,92,246,0.5)] transition-all" disabled={isSubmitting}>
                       {isSubmitting ? "Submitting Application..." : "Submit Application"}
