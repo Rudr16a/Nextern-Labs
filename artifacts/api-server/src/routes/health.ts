@@ -1,9 +1,14 @@
 import { Router } from "express";
+import { HealthCheckResponse } from "@workspace/api-zod";
 
 const router = Router();
 
 router.get("/healthz", (_req, res) => {
-  return res.json({ status: "ok" });
+  const data = HealthCheckResponse.parse({
+    status: "ok",
+  });
+
+  return res.json(data);
 });
 
 export default router;
