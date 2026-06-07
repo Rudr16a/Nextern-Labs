@@ -3,6 +3,7 @@ import cors from "cors";
 import * as pinoHttpModule from "pino-http";
 import router from "./routes/index.js";
 import { logger } from "./lib/logger.js";
+import routes from './routes/index.js'
 
 const pinoHttp =
   (pinoHttpModule as any).default ?? pinoHttpModule;
